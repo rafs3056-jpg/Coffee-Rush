@@ -1,0 +1,10 @@
+{
+  "name": "coffee-rush",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Jeu mobile de préparation de café",
+  "scripts": {
+    "test": "node --test"
+  }
+}
