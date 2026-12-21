@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Jeu mobile de préparation de café",
   "scripts": {
+    "start": "node server.js",
     "test": "node --test"
   }
 }
