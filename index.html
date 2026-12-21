@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#171310">
+    <meta name="description" content="Coffee Rush, le jeu mobile de préparation de café.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Coffee Rush</title>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand"><span class="brand-icon">☕</span><span>Coffee Rush</span></div>
+        <button id="sound-button" class="icon-button" type="button" aria-label="Désactiver le son" aria-pressed="true">🔊</button>
+      </header>
+      <main>
+        <section id="menu-screen" class="screen menu-screen">
+          <div class="hero">
+            <div class="hero-cup">☕</div>
+            <p class="eyebrow">Le café à toute vitesse</p>
+            <h1>Prends le service<br><span>en main.</span></h1>
+            <p class="lead">Choisis les bonnes boissons, dose au bon moment et enchaîne les combos.</p>
+            <button id="start-button" class="primary-button" type="button">Ouvrir le café <span>→</span></button>
+            <p class="best-score">Record : <strong id="menu-best-score">0 €</strong></p>
+          </div>
+          <div class="how-to">
+            <article><span>1</span><div><h2>Choisis</h2><p>Sélectionne une commande puis la boisson.</p></div></article>
+            <article><span>2</span><div><h2>Maintiens</h2><p>Appuie pour remplir la jauge.</p></div></article>
+            <article><span>3</span><div><h2>Relâche</h2><p>Lâche dans la zone verte pour un dosage parfait.</p></div></article>
+          </div>
+        </section>
+        <section id="game-screen" class="screen game-screen" hidden>
+          <div class="stats">
+            <div><span>Score</span><strong id="score">0 €</strong></div>
+            <div><span>Temps</span><strong id="time">1:30</strong></div>
+            <div><span>Combo</span><strong id="combo">x1</strong></div>
+          </div>
+          <div class="section-heading"><h2>Commandes</h2><span id="order-count">3 clients</span></div>
+          <div id="orders" class="orders" aria-label="Commandes clients"></div>
+          <section class="station">
+            <div class="section-heading"><h2>Ta préparation</h2><span id="multiplier">Pas de combo</span></div>
+            <p id="selection-hint" class="selection-hint">Choisis d’abord une commande.</p>
+            <div id="drinks" class="drinks" aria-label="Boissons"></div>
+            <div id="gauge" class="gauge" hidden>
+              <div class="gauge-labels"><span id="gauge-label">Café</span><strong id="gauge-value">0%</strong></div>
+              <div class="gauge-track">
+                <div id="gauge-zone" class="gauge-zone"></div>
+                <div id="gauge-perfect" class="gauge-perfect"></div>
+                <div id="gauge-fill" class="gauge-fill"></div>
+                <div id="gauge-marker" class="gauge-marker"></div>
+              </div>
+            </div>
+            <button id="prepare-button" class="prepare-button" type="button" disabled>Maintiens pour préparer</button>
+            <p id="feedback" class="feedback" aria-live="polite">Les clients VIP rapportent plus, mais sont moins patients.</p>
+          </section>
+        </section>
+        <section id="gameover-screen" class="screen gameover-screen" hidden>
+          <div class="result-card">
+            <p class="eyebrow">Service terminé</p>
+            <h1>Beau travail,<br>barista !</h1>
+            <div class="final-score"><span>Score</span><strong id="final-score">0 €</strong><small id="new-record" hidden>Nouveau record !</small></div>
+            <div class="result-grid">
+              <div><strong id="final-served">0</strong><span>cafés servis</span></div>
+              <div><strong id="final-combo">0</strong><span>meilleur combo</span></div>
+              <div><strong id="final-missed">0</strong><span>commandes manquées</span></div>
+            </div>
+            <button id="restart-button" class="primary-button" type="button">Rejouer <span>↻</span></button>
+            <button id="menu-button" class="secondary-button" type="button">Retour au menu</button>
+          </div>
+        </section>
+      </main>
+      <footer>☕ Coffee Rush · Fait avec soin</footer>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
